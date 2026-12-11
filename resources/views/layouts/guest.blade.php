@@ -20,28 +20,33 @@
     </head>
     <body class="bg-[#F7F7F5] text-black antialiased selection:bg-black selection:text-white">
         <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
-            {{-- Panel Editorial (desktop) --}}
-            <aside class="hidden lg:flex flex-col justify-between bg-black text-white p-14 xl:p-20 border-r border-zinc-800">
-                <a href="{{ route('catalog.index') }}" class="flex items-center gap-3.5">
-                    <img src="{{ asset('images/logo-deepwave.png') }}" alt="Logo DEEPWAVE" class="w-9 h-9 rounded-none object-cover border border-zinc-700">
+            {{-- Panel Editorial Vintage (desktop) --}}
+            <aside class="relative hidden lg:flex flex-col justify-between bg-zinc-950 text-white p-14 xl:p-20 border-r border-zinc-800 overflow-hidden">
+                <img src="{{ asset('images/editorial/auth-editorial.jpg') }}"
+                     alt="Editorial DEEPWAVE Streetwear"
+                     class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/40"></div>
+
+                <a href="{{ route('catalog.index') }}" class="relative z-10 flex items-center gap-3.5">
+                    <img src="{{ asset('images/logo-deepwave.png') }}" alt="Logo DEEPWAVE" class="w-9 h-9 rounded-none object-cover border border-zinc-500">
                     <div class="leading-none">
                         <span class="block font-serif text-xl font-semibold tracking-[0.22em] text-white">DEEPWAVE</span>
-                        <span class="block mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-zinc-300">Powered by LokaKas</span>
+                        <span class="block mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-zinc-200">Powered by LokaKas</span>
                     </div>
                 </a>
 
-                <div class="max-w-md">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-300">SDG 8 · Economy &amp; Digital Empowerment</p>
+                <div class="relative z-10 max-w-md">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-200">SDG 8 &middot; Economy &amp; Digital Empowerment</p>
                     <h2 class="mt-5 font-serif text-4xl xl:text-5xl font-normal tracking-tight leading-[1.1] text-white">
                         Pemberdayaan digital untuk UMKM fesyen lokal.
                     </h2>
-                    <p class="mt-5 text-sm text-zinc-300 leading-relaxed">
+                    <p class="mt-5 text-sm text-zinc-200 leading-relaxed">
                         LokaKas menghadirkan katalog real-time, checkout terintegrasi, pelacakan pesanan, serta analitik profit bersih
                         dengan DEEPWAVE Streetwear sebagai studi kasus demo.
                     </p>
                 </div>
 
-                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-300">LokaKas · Techcomfest 2027</p>
+                <p class="relative z-10 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-300">LokaKas &middot; Techcomfest 2027</p>
             </aside>
 
             {{-- Panel Form --}}

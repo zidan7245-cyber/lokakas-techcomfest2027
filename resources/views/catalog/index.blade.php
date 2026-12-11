@@ -18,25 +18,97 @@
 
     @include('catalog.partials.navbar', ['showSearch' => true])
 
-    <!-- Editorial Campaign Hero -->
-    <section class="bg-black text-white border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-24 md:py-32 text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-300">
-                LokaKas · Techcomfest 2027 · SDG 8
+    <!-- Full-Bleed Vintage Editorial Campaign Hero -->
+    <section class="relative min-h-[76vh] md:min-h-[84vh] flex items-end md:items-center justify-center overflow-hidden bg-zinc-950 text-white border-b border-zinc-800">
+        <img src="{{ asset('images/editorial/hero-campaign.jpg') }}"
+             alt="Kampanye Editorial DEEPWAVE Streetwear — Powered by LokaKas"
+             class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center w-full">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-200">
+                LokaKas &middot; Techcomfest 2027 &middot; SDG 8
             </p>
-            <h1 class="mt-6 font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight leading-[1.05] max-w-4xl mx-auto text-white">
+            <h1 class="mt-5 font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight leading-[1.04] max-w-4xl mx-auto text-white">
                 Digitalisasi &amp; Analitik Profit UMKM Lokal
             </h1>
-            <p class="mt-6 text-sm sm:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+            <p class="mt-6 text-sm sm:text-base text-zinc-200 max-w-xl mx-auto leading-relaxed">
                 Platform pemberdayaan ekonomi kreatif berbasis katalog real-time dan pelacakan transaksi,
                 dengan <span class="text-white font-semibold">DEEPWAVE Streetwear</span> sebagai studi kasus demo.
             </p>
-            <div class="mt-10">
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <a href="#koleksi"
-                   class="inline-block px-9 py-4 bg-white text-black border border-white rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-zinc-200 transition">
+                   class="w-full sm:w-auto inline-block px-9 py-4 bg-white text-black border border-white rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-zinc-200 transition">
                     Jelajahi Koleksi
                 </a>
+                <a href="#lookbook"
+                   class="w-full sm:w-auto inline-block px-9 py-4 bg-black/40 backdrop-blur-sm text-white border border-white/80 rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition">
+                    Editorial Lookbook
+                </a>
             </div>
+        </div>
+    </section>
+
+    <!-- Strip Nilai Solusi SDG 8 -->
+    <section class="bg-white border-b border-zinc-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <div class="border-l-2 border-black pl-4">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-700">01 &middot; D2C 0% Komisi</p>
+                <p class="mt-1 text-xs text-zinc-600 leading-relaxed">Akses pasar langsung bagi UMKM fesyen lokal tanpa potongan komisi perantara.</p>
+            </div>
+            <div class="border-l-2 border-black pl-4">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-700">02 &middot; Stok &amp; Tracking Real-Time</p>
+                <p class="mt-1 text-xs text-zinc-600 leading-relaxed">Checkout online terintegrasi pengurangan stok otomatis dan pelacakan 4 tahap.</p>
+            </div>
+            <div class="border-l-2 border-black pl-4">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-700">03 &middot; Analitik Profit Bersih</p>
+                <p class="mt-1 text-xs text-zinc-600 leading-relaxed">Perhitungan HPP dan margin bersih otomatis untuk mendukung pertumbuhan SDG 8.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Lookbook 2 Kolom -->
+    <section id="lookbook" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-18 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-700">Seasonal Campaign 2027</p>
+                <h2 class="mt-1.5 font-serif text-3xl sm:text-4xl font-normal text-black">Editorial Lookbook</h2>
+            </div>
+            <p class="text-xs text-zinc-600 max-w-sm">
+                Kurasi visual siluet streetwear lokal dalam bingkai editorial bergaya film klasik.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="{{ route('catalog.index', ['category' => 'outerwear']) }}#koleksi"
+               class="group relative aspect-[4/5] bg-zinc-900 border border-zinc-300 overflow-hidden block">
+                <img src="{{ asset('images/editorial/lookbook-outerwear.jpg') }}"
+                     alt="DEEPWAVE Archive 01 Outerwear Lookbook"
+                     class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-700 ease-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9 text-white">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-300">Archive 01 &middot; Outerwear</p>
+                    <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-normal text-white">Midnight Silhouette</h3>
+                    <span class="mt-4 inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-white underline underline-offset-4 group-hover:text-zinc-300 transition">
+                        Lihat Koleksi Outerwear
+                    </span>
+                </div>
+            </a>
+
+            <a href="{{ route('catalog.index', ['category' => 't-shirts']) }}#koleksi"
+               class="group relative aspect-[4/5] bg-zinc-900 border border-zinc-300 overflow-hidden block">
+                <img src="{{ asset('images/editorial/lookbook-street.jpg') }}"
+                     alt="DEEPWAVE Archive 02 Street Essential Lookbook"
+                     class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-700 ease-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9 text-white">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-300">Archive 02 &middot; Street Essential</p>
+                    <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-normal text-white">Vintage Ash &amp; Utility</h3>
+                    <span class="mt-4 inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-white underline underline-offset-4 group-hover:text-zinc-300 transition">
+                        Lihat Koleksi T-Shirts
+                    </span>
+                </div>
+            </a>
         </div>
     </section>
 
