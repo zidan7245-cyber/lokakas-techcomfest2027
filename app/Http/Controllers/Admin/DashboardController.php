@@ -28,16 +28,18 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Data grafik omzet & profit 7 hari terakhir
+        // Data grafik omzet & profit 7 hari transaksi terakhir (urutan kronologis)
         $chartData = Transaction::select(
-                DB::raw('DATE(created_at) as date'),
-                DB::raw('SUM(total_price) as revenue'),
-                DB::raw('SUM(total_profit) as profit')
-            )
+            DB::raw('DATE(created_at) as date'),
+            DB::raw('SUM(total_price) as revenue'),
+            DB::raw('SUM(total_profit) as profit')
+        )
             ->groupBy('date')
-            ->orderBy('date', 'asc')
+            ->orderBy('date', 'desc')
             ->take(7)
-            ->get();
+            ->get()
+            ->reverse()
+            ->values();
 
         return view('admin.dashboard', compact(
             'totalRevenue',

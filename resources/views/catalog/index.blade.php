@@ -68,7 +68,7 @@
     </section>
 
     <!-- Editorial Lookbook 2 Kolom -->
-    <section id="lookbook" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-18 w-full">
+    <section id="lookbook" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-20 w-full">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-700">Seasonal Campaign 2027</p>
@@ -95,7 +95,7 @@
                 </div>
             </a>
 
-            <a href="{{ route('catalog.index', ['category' => 't-shirts']) }}#koleksi"
+            <a href="{{ route('catalog.index', ['category' => 'pants']) }}#koleksi"
                class="group relative aspect-[4/5] bg-zinc-900 border border-zinc-300 overflow-hidden block">
                 <img src="{{ asset('images/editorial/lookbook-street.jpg') }}"
                      alt="DEEPWAVE Archive 02 Street Essential Lookbook"
@@ -105,7 +105,7 @@
                     <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-300">Archive 02 &middot; Street Essential</p>
                     <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-normal text-white">Vintage Ash &amp; Utility</h3>
                     <span class="mt-4 inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-white underline underline-offset-4 group-hover:text-zinc-300 transition">
-                        Lihat Koleksi T-Shirts
+                        Lihat Koleksi Pants
                     </span>
                 </div>
             </a>

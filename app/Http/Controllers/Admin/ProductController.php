@@ -13,12 +13,14 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::with('category')->latest()->get();
+
         return view('admin.products.index', compact('products'));
     }
 
     public function create()
     {
         $categories = Category::all();
+
         return view('admin.products.create', compact('categories'));
     }
 
@@ -29,9 +31,11 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'cost_price' => 'required|integer|min:0',
-            'selling_price' => 'required|integer|min:0',
+            'selling_price' => 'required|integer|min:0|gte:cost_price',
             'stock' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'selling_price.gte' => 'Harga jual tidak boleh lebih rendah dari harga modal (HPP).',
         ]);
 
         if ($request->hasFile('image')) {
@@ -47,6 +51,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::all();
+
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
@@ -57,9 +62,11 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'cost_price' => 'required|integer|min:0',
-            'selling_price' => 'required|integer|min:0',
+            'selling_price' => 'required|integer|min:0|gte:cost_price',
             'stock' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'selling_price.gte' => 'Harga jual tidak boleh lebih rendah dari harga modal (HPP).',
         ]);
 
         if ($request->hasFile('image')) {
