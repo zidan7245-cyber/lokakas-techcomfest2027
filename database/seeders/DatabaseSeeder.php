@@ -13,14 +13,20 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Akun Login Owner / Admin (hanya 1 akun admin, kredensial dibaca dari .env)
-        User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@lokakas.com')],
-            [
-                'name' => env('ADMIN_NAME', 'Jidan'),
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'lokakas2027')),
-                'role' => User::ROLE_ADMIN,
-            ]
-        );
+        $adminEmail = env('ADMIN_EMAIL', 'admin@lokakas.com');
+        $adminData = [
+            'name' => env('ADMIN_NAME', 'Jidan'),
+            'email' => $adminEmail,
+            'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
+            'role' => User::ROLE_ADMIN,
+        ];
+
+        $existingAdmin = User::where('role', User::ROLE_ADMIN)->first();
+        if ($existingAdmin) {
+            $existingAdmin->update($adminData);
+        } else {
+            User::updateOrCreate(['email' => $adminEmail], $adminData);
+        }
 
         // 2. Kategori Produk
         $tshirt = Category::firstOrCreate(['slug' => 't-shirts'], ['name' => 'T-Shirts']);

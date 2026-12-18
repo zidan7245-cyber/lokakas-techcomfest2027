@@ -72,7 +72,7 @@ Pelaku UMKM fesyen lokal sering menghadapi tiga hambatan operasional utama: kete
 
    ADMIN_NAME="Jidan"
    ADMIN_EMAIL="admin@lokakas.com"
-   ADMIN_PASSWORD="lokakas2027"
+   ADMIN_PASSWORD="admin123"
    ```
 
 5. **Jalankan migrasi, seeder, storage link, dan build aset frontend:**
@@ -95,7 +95,7 @@ Pelaku UMKM fesyen lokal sering menghadapi tiga hambatan operasional utama: kete
 ### Akses Akun Admin (Backoffice)
 Jika menggunakan nilai default dari `.env.example`:
 - **Email:** `admin@lokakas.com`
-- **Password:** `lokakas2027`
+- **Password:** `admin123`
 *(Atau sesuaikan dengan nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` pada environment hosting).*
 
 ### Skenario Alur Utama
