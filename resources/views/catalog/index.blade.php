@@ -14,44 +14,41 @@
         .tabular-nums { font-variant-numeric: tabular-nums; }
     </style>
 </head>
-<body class="bg-[#F7F7F5] text-black antialiased selection:bg-black selection:text-white min-h-screen flex flex-col">
+<body class="bg-[#F7F7F5] text-black antialiased selection:bg-black selection:text-white min-h-screen flex flex-col overflow-x-hidden">
 
     @include('catalog.partials.navbar', ['showSearch' => true])
 
     <!-- Full-Bleed Vintage Editorial Campaign Hero -->
-    <section class="relative min-h-[76vh] md:min-h-[84vh] flex items-end md:items-center justify-center overflow-hidden bg-zinc-950 text-white border-b border-zinc-800">
+    <section class="relative min-h-[72vh] md:min-h-[82vh] flex items-end justify-start overflow-hidden bg-zinc-950 text-white border-b border-zinc-800">
         <img src="{{ asset('images/editorial/hero-campaign.jpg') }}"
-             alt="Kampanye Editorial DEEPWAVE Streetwear — Powered by LokaKas"
+             alt="Kampanye Editorial DEEPWAVE Streetwear"
              class="absolute inset-0 w-full h-full object-cover object-center">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center w-full">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-200">
-                LokaKas &middot; Techcomfest 2027 &middot; SDG 8
-            </p>
-            <h1 class="mt-5 font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight leading-[1.04] max-w-4xl mx-auto text-white">
-                Digitalisasi &amp; Analitik Profit UMKM Lokal
-            </h1>
-            <p class="mt-6 text-sm sm:text-base text-zinc-200 max-w-xl mx-auto leading-relaxed">
-                Platform pemberdayaan ekonomi kreatif berbasis katalog real-time dan pelacakan transaksi,
-                dengan <span class="text-white font-semibold">DEEPWAVE Streetwear</span> sebagai studi kasus demo.
-            </p>
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <a href="#koleksi"
-                   class="w-full sm:w-auto inline-block px-9 py-4 bg-white text-black border border-white rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-zinc-200 transition">
-                    Jelajahi Koleksi
-                </a>
-                <a href="#lookbook"
-                   class="w-full sm:w-auto inline-block px-9 py-4 bg-black/40 backdrop-blur-sm text-white border border-white/80 rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition">
-                    Editorial Lookbook
-                </a>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 md:pb-20 pt-28 w-full text-left">
+            <div class="max-w-2xl">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-200">
+                    DEEPWAVE &middot; BANDAR LAMPUNG
+                </p>
+                <h1 class="mt-3 sm:mt-4 font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.06] text-white">
+                    Streetwear Lokal. Tanpa Perantara.
+                </h1>
+                <p class="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-200 leading-relaxed">
+                    Koleksi harian langsung dari studio lokal kami dengan stok real-time.
+                </p>
+                <div class="mt-7 sm:mt-8">
+                    <a href="#koleksi"
+                       class="inline-block px-8 py-3.5 sm:px-9 sm:py-4 bg-white text-black border border-white rounded-none text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-zinc-200 transition">
+                        Jelajahi Koleksi
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Strip Nilai Solusi SDG 8 -->
     <section class="bg-white border-b border-zinc-300">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div class="border-l-2 border-black pl-4">
                 <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-700">01 &middot; D2C 0% Komisi</p>
                 <p class="mt-1 text-xs text-zinc-600 leading-relaxed">Akses pasar langsung bagi UMKM fesyen lokal tanpa potongan komisi perantara.</p>
@@ -68,7 +65,7 @@
     </section>
 
     <!-- Editorial Lookbook 2 Kolom -->
-    <section id="lookbook" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-20 w-full">
+    <section id="lookbook" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 md:pt-20 w-full">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-700">Seasonal Campaign 2027</p>
@@ -113,7 +110,7 @@
     </section>
 
     <!-- Koleksi Produk -->
-    <main id="koleksi" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-20 w-full flex-1">
+    <main id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 w-full flex-1">
         @if(session('error'))
             <div class="mb-8 px-5 py-4 rounded-none bg-white border border-black text-black text-xs font-medium tracking-wide flex items-center gap-3">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -186,38 +183,37 @@
                 </a>
             </div>
         @else
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-8 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
                 @foreach($products as $product)
-                    <a href="{{ route('catalog.show', $product) }}"
-                       class="group block bg-white border border-zinc-300 hover:border-black transition duration-300">
-                        <div class="relative aspect-[4/5] bg-[#EFEFED] border-b border-zinc-300 overflow-hidden">
+                    <a href="{{ route('catalog.show', $product) }}" class="group block">
+                        <div class="relative aspect-[4/5] bg-[#EFEFED] overflow-hidden">
                             @if($product->image)
                                 <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
                                      class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-700 ease-out">
                             @else
-                                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-700">{{ $product->category->name }}</span>
-                                    <span class="mt-2 font-serif text-lg text-zinc-900 line-clamp-2">{{ $product->name }}</span>
+                                <div class="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+                                    <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">{{ $product->category->name }}</span>
+                                    <span class="mt-2 font-serif text-base sm:text-lg text-zinc-900 line-clamp-2">{{ $product->name }}</span>
                                 </div>
                             @endif
 
                             @if($product->stock <= 0)
                                 <div class="absolute inset-0 bg-white/75 flex items-center justify-center">
-                                    <span class="px-4 py-1.5 border border-black bg-white text-black text-[10px] font-semibold uppercase tracking-[0.2em]">
+                                    <span class="px-3 py-1 sm:px-4 sm:py-1.5 border border-black bg-white text-black text-[10px] font-semibold uppercase tracking-[0.2em]">
                                         Stok Habis
                                     </span>
                                 </div>
                             @endif
                         </div>
 
-                        <div class="p-5 space-y-1.5">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-700">
+                        <div class="pt-2.5 sm:pt-3 space-y-1">
+                            <p class="text-[10px] uppercase tracking-widest text-zinc-500">
                                 {{ $product->category->name }}
                             </p>
-                            <h2 class="font-serif text-xl font-medium text-black leading-snug line-clamp-2 group-hover:underline underline-offset-4">
+                            <h2 class="text-sm font-medium text-zinc-950 line-clamp-1 group-hover:text-zinc-600 transition">
                                 {{ $product->name }}
                             </h2>
-                            <p class="pt-1 text-xs font-semibold text-zinc-950 tabular-nums tracking-wide">
+                            <p class="text-sm font-semibold text-zinc-900 tabular-nums">
                                 Rp {{ number_format($product->selling_price, 0, ',', '.') }}
                             </p>
                         </div>

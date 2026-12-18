@@ -14,7 +14,7 @@
         .tabular-nums { font-variant-numeric: tabular-nums; }
     </style>
 </head>
-<body class="bg-[#F7F7F5] text-black antialiased selection:bg-black selection:text-white min-h-screen flex flex-col">
+<body class="bg-[#F7F7F5] text-black antialiased selection:bg-black selection:text-white min-h-screen flex flex-col overflow-x-hidden">
 
     @include('catalog.partials.navbar', ['showSearch' => false])
 
