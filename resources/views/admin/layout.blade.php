@@ -14,24 +14,59 @@
         .tabular-nums { font-variant-numeric: tabular-nums; }
     </style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white">
+<body class="bg-zinc-50 text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white overflow-x-hidden">
+
+    <!-- Mobile Top Bar (< md) -->
+    <div class="md:hidden sticky top-0 z-30 h-14 bg-white border-b border-zinc-200 px-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" id="openSidebarBtn" aria-label="Buka menu navigasi"
+                    class="p-2 -ml-2 rounded-lg text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 transition shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                </svg>
+            </button>
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 min-w-0">
+                <img src="{{ asset('images/logo-deepwave.png') }}" alt="Logo DEEPWAVE" class="w-7 h-7 rounded-lg object-cover border border-zinc-200 shrink-0">
+                <div class="leading-tight min-w-0">
+                    <span class="block font-extrabold text-xs tracking-tight text-zinc-950 truncate">DEEPWAVE</span>
+                    <span class="block text-[9px] font-semibold uppercase tracking-widest text-zinc-400">Admin</span>
+                </div>
+            </a>
+        </div>
+
+        <a href="{{ route('admin.transactions.index') }}"
+           class="px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-[11px] font-bold whitespace-nowrap hover:bg-zinc-800 transition shrink-0">
+            + Transaksi
+        </a>
+    </div>
+
+    <!-- Backdrop Mobile Drawer -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-black/50 hidden md:hidden"></div>
 
     <div class="min-h-screen flex flex-col md:flex-row">
-        <!-- Sidebar -->
-        <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-zinc-200 flex flex-col shrink-0">
-            <!-- Brand (Sama persis dengan Beranda) -->
-            <div class="h-16 px-6 border-b border-zinc-200 flex items-center">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/logo-deepwave.png') }}" alt="Logo DEEPWAVE" class="w-8 h-8 rounded-lg object-cover border border-zinc-200">
-                    <div class="leading-tight">
-                        <span class="block font-extrabold text-sm tracking-tight text-zinc-950">DEEPWAVE</span>
+        <!-- Sidebar (Drawer di Mobile, Tetap di Desktop) -->
+        <aside id="adminSidebar"
+               class="fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] bg-white border-r border-zinc-200 flex flex-col transform -translate-x-full transition-transform duration-200 ease-out md:static md:translate-x-0 md:w-64 md:shrink-0">
+            <!-- Brand -->
+            <div class="h-16 px-5 md:px-6 border-b border-zinc-200 flex items-center justify-between gap-2 shrink-0">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 min-w-0">
+                    <img src="{{ asset('images/logo-deepwave.png') }}" alt="Logo DEEPWAVE" class="w-8 h-8 rounded-lg object-cover border border-zinc-200 shrink-0">
+                    <div class="leading-tight min-w-0">
+                        <span class="block font-extrabold text-sm tracking-tight text-zinc-950 truncate">DEEPWAVE</span>
                         <span class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">LokaKas Admin</span>
                     </div>
                 </a>
+
+                <button type="button" id="closeSidebarBtn" aria-label="Tutup menu navigasi"
+                        class="md:hidden p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
             </div>
 
             <!-- Menu Navigasi -->
-            <nav class="p-4 flex-1 space-y-1 text-sm font-medium">
+            <nav class="p-4 flex-1 space-y-1 text-sm font-medium overflow-y-auto">
                 <p class="px-3 pt-1 pb-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">Menu Utama</p>
 
                 <a href="{{ route('dashboard') }}"
@@ -55,7 +90,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z"/>
                     </svg>
-                    <span>Kasir & Transaksi</span>
+                    <span>Kasir &amp; Transaksi</span>
                 </a>
 
                 <div class="pt-4 mt-4 border-t border-zinc-200">
@@ -72,7 +107,7 @@
             </nav>
 
             <!-- Akun Owner & Logout -->
-            <div class="p-4 border-t border-zinc-200">
+            <div class="p-4 border-t border-zinc-200 shrink-0">
                 <div class="px-2 mb-3">
                     <p class="text-xs font-bold text-zinc-900 truncate">{{ Auth::user()->name }}</p>
                     <p class="text-[11px] text-zinc-500 truncate">{{ Auth::user()->email }}</p>
@@ -92,26 +127,31 @@
 
         <!-- Konten Utama -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-white border-b border-zinc-200 px-6 lg:px-8 flex items-center justify-between shrink-0">
+            <header class="hidden md:flex h-16 bg-white border-b border-zinc-200 px-6 lg:px-8 items-center justify-between shrink-0">
                 <h1 class="text-base font-extrabold tracking-tight text-zinc-950">@yield('header', 'Ringkasan Profit')</h1>
                 <div class="flex items-center gap-4">
-                    <span class="hidden sm:inline text-xs font-medium text-zinc-500">{{ now()->format('d M Y') }}</span>
+                    <span class="text-xs font-medium text-zinc-500 tabular-nums">{{ now()->format('d M Y') }}</span>
                     <a href="{{ route('admin.transactions.index') }}"
-                       class="px-3.5 py-2 rounded-lg bg-zinc-950 text-white text-xs font-bold hover:bg-zinc-800 transition">
+                       class="px-3.5 py-2 rounded-lg bg-zinc-950 text-white text-xs font-bold whitespace-nowrap hover:bg-zinc-800 transition">
                         + Catat Transaksi
                     </a>
                 </div>
             </header>
 
-            <main class="p-6 lg:p-8 flex-1 w-full max-w-7xl mx-auto">
+            <main class="p-4 sm:p-6 lg:p-8 flex-1 w-full max-w-7xl mx-auto min-w-0">
+                <div class="md:hidden mb-4 flex items-center justify-between gap-2">
+                    <h1 class="text-base font-extrabold tracking-tight text-zinc-950 truncate">@yield('header', 'Ringkasan Profit')</h1>
+                    <span class="text-[11px] font-medium text-zinc-500 tabular-nums shrink-0">{{ now()->format('d M Y') }}</span>
+                </div>
+
                 @if(session('success'))
-                    <div class="mb-6 px-4 py-3 rounded-xl bg-zinc-900 text-white text-sm font-medium flex items-center justify-between">
+                    <div class="mb-5 px-4 py-3 rounded-xl bg-zinc-900 text-white text-xs sm:text-sm font-medium flex items-center justify-between">
                         <span>{{ session('success') }}</span>
                     </div>
                 @endif
 
                 @if(session('error'))
-                    <div class="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                    <div class="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium">
                         {{ session('error') }}
                     </div>
                 @endif
@@ -120,6 +160,34 @@
             </main>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const openBtn = document.getElementById('openSidebarBtn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+
+            function openDrawer() {
+                sidebar?.classList.remove('-translate-x-full');
+                backdrop?.classList.remove('hidden');
+            }
+
+            function closeDrawer() {
+                sidebar?.classList.add('-translate-x-full');
+                backdrop?.classList.add('hidden');
+            }
+
+            openBtn?.addEventListener('click', openDrawer);
+            closeBtn?.addEventListener('click', closeDrawer);
+            backdrop?.addEventListener('click', closeDrawer);
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeDrawer();
+                }
+            });
+        })();
+    </script>
 
     @stack('scripts')
 </body>

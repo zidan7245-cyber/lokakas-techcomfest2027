@@ -147,27 +147,27 @@
         </form>
 
         <!-- Category Tabs -->
-        <div class="flex items-center justify-between flex-wrap gap-6 pb-5 mb-12 border-b border-zinc-300">
-            <div class="flex items-center gap-6 sm:gap-8 overflow-x-auto pb-1">
+        <div class="flex items-center justify-between gap-4 pb-4 mb-8 sm:mb-12 border-b border-zinc-300">
+            <div class="flex flex-nowrap items-center gap-5 sm:gap-8 overflow-x-auto whitespace-nowrap pb-1 -mb-1 min-w-0 flex-1">
                 <a href="{{ route('catalog.index', request()->only('search')) }}#koleksi"
-                   class="pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap border-b-2 transition {{ !request('category') ? 'border-black text-black' : 'border-transparent text-zinc-700 hover:text-black' }}">
+                   class="pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] whitespace-nowrap shrink-0 border-b-2 transition {{ !request('category') ? 'border-black text-black' : 'border-transparent text-zinc-700 hover:text-black' }}">
                     Semua Koleksi
                 </a>
                 @foreach($categories as $category)
                     <a href="{{ route('catalog.index', array_merge(request()->only('search'), ['category' => $category->slug])) }}#koleksi"
-                       class="pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap border-b-2 transition {{ request('category') === $category->slug ? 'border-black text-black' : 'border-transparent text-zinc-700 hover:text-black' }}">
+                       class="pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] whitespace-nowrap shrink-0 border-b-2 transition {{ request('category') === $category->slug ? 'border-black text-black' : 'border-transparent text-zinc-700 hover:text-black' }}">
                         {{ $category->name }}
                     </a>
                 @endforeach
             </div>
 
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4 shrink-0">
                 @if(request('search') || request('category'))
-                    <a href="{{ route('catalog.index') }}#koleksi" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-700 hover:text-black underline underline-offset-4">
-                        Reset Filter
+                    <a href="{{ route('catalog.index') }}#koleksi" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 hover:text-black underline underline-offset-4 whitespace-nowrap">
+                        Reset
                     </a>
                 @endif
-                <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-700 tabular-nums">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 tabular-nums whitespace-nowrap">
                     {{ $products->count() }} Karya
                 </span>
             </div>
@@ -210,10 +210,10 @@
                             <p class="text-[10px] uppercase tracking-widest text-zinc-500">
                                 {{ $product->category->name }}
                             </p>
-                            <h2 class="text-sm font-medium text-zinc-950 line-clamp-1 group-hover:text-zinc-600 transition">
+                            <h2 class="text-xs sm:text-sm font-medium text-zinc-950 line-clamp-2 leading-snug group-hover:text-zinc-600 transition">
                                 {{ $product->name }}
                             </h2>
-                            <p class="text-sm font-semibold text-zinc-900 tabular-nums">
+                            <p class="text-xs sm:text-sm font-semibold text-zinc-900 tabular-nums whitespace-nowrap">
                                 Rp {{ number_format($product->selling_price, 0, ',', '.') }}
                             </p>
                         </div>

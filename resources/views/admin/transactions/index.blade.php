@@ -4,15 +4,15 @@
 @section('header', 'Kasir & Riwayat Transaksi')
 
 @section('content')
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
         <!-- Form Kasir -->
-        <div class="lg:col-span-1">
+        <div class="lg:col-span-1 min-w-0">
             <form action="{{ route('admin.transactions.store') }}" method="POST"
-                  class="bg-white p-6 rounded-xl border border-zinc-200 space-y-5 sticky top-6">
+                  class="bg-white p-4 sm:p-6 rounded-xl border border-zinc-200 space-y-4 sm:space-y-5 lg:sticky lg:top-6">
                 @csrf
                 <div>
                     <h2 class="font-bold text-sm text-zinc-950">Catat Penjualan Baru</h2>
-                    <p class="text-xs text-zinc-500 mt-0.5">Stok otomatis berkurang & profit langsung dihitung.</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">Stok otomatis berkurang &amp; profit langsung dihitung.</p>
                 </div>
 
                 <div>
@@ -59,13 +59,13 @@
 
                 <!-- Ringkasan Otomatis -->
                 <div class="p-4 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2 text-xs">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-zinc-500">Estimasi Omzet</span>
-                        <span id="previewTotal" class="font-extrabold text-sm text-zinc-950 tabular-nums">Rp 0</span>
+                        <span id="previewTotal" class="font-extrabold text-sm text-zinc-950 tabular-nums whitespace-nowrap">Rp 0</span>
                     </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-zinc-200">
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-200">
                         <span class="text-zinc-500">Estimasi Profit Bersih</span>
-                        <span id="previewProfit" class="font-bold text-emerald-700 tabular-nums">+Rp 0</span>
+                        <span id="previewProfit" class="font-bold text-emerald-700 tabular-nums whitespace-nowrap">+Rp 0</span>
                     </div>
                 </div>
 
@@ -76,31 +76,108 @@
             </form>
         </div>
 
-        <!-- Tabel Riwayat Transaksi -->
-        <div class="lg:col-span-2">
+        <!-- Riwayat Transaksi -->
+        <div class="lg:col-span-2 min-w-0">
             <div class="bg-white rounded-xl border border-zinc-200 overflow-hidden">
-                <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+                <div class="px-4 sm:px-6 py-4 border-b border-zinc-200 flex items-center justify-between gap-3">
                     <h2 class="font-bold text-sm text-zinc-950">Riwayat Penjualan</h2>
-                    <span class="text-xs font-semibold text-zinc-500 tabular-nums">{{ $transactions->count() }} transaksi</span>
+                    <span class="text-xs font-semibold text-zinc-500 tabular-nums whitespace-nowrap">{{ $transactions->count() }} transaksi</span>
                 </div>
 
                 @if($transactions->isEmpty())
                     <div class="p-12 text-center">
                         <p class="text-sm font-semibold text-zinc-700">Belum ada transaksi</p>
-                        <p class="text-xs text-zinc-500 mt-1">Gunakan form di sebelah kiri untuk mencatat penjualan pertama.</p>
+                        <p class="text-xs text-zinc-500 mt-1">Gunakan form kasir untuk mencatat penjualan pertama.</p>
                     </div>
                 @else
-                    <div class="overflow-x-auto">
+                    <!-- Tampilan Mobile: Daftar Kartu Rapi -->
+                    <div class="md:hidden divide-y divide-zinc-200">
+                        @foreach($transactions as $trx)
+                            <div class="p-4 space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="font-bold text-xs text-zinc-950">{{ $trx->customer_name }}</span>
+                                            <span class="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 text-[10px] font-bold whitespace-nowrap">
+                                                {{ $trx->statusLabel() }}
+                                            </span>
+                                        </div>
+                                        <p class="text-[11px] text-zinc-500 mt-0.5">{{ $trx->payment_method }}</p>
+                                    </div>
+                                    <div class="text-right shrink-0 tabular-nums whitespace-nowrap">
+                                        <span class="block text-[11px] font-bold text-zinc-950">{{ $trx->order_code }}</span>
+                                        <span class="block text-[11px] text-zinc-500">{{ $trx->created_at->format('d M, H:i') }}</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs font-semibold text-zinc-800 line-clamp-2 leading-snug">
+                                        {{ $trx->product->name ?? '-' }}
+                                    </p>
+                                    @if($trx->shipping_address)
+                                        <p class="text-[11px] text-zinc-500 mt-1 line-clamp-2 leading-snug">{{ $trx->shipping_address }}</p>
+                                    @endif
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-zinc-50 border border-zinc-200 text-xs">
+                                    <span class="font-semibold text-zinc-600 tabular-nums whitespace-nowrap">
+                                        Qty: <strong class="text-zinc-950">{{ $trx->quantity }} pcs</strong>
+                                    </span>
+                                    <div class="flex items-center gap-3 tabular-nums whitespace-nowrap">
+                                        <span class="font-bold text-zinc-950">Rp {{ number_format($trx->total_price, 0, ',', '.') }}</span>
+                                        <span class="font-bold text-emerald-700">+Rp {{ number_format($trx->total_profit, 0, ',', '.') }}</span>
+                                    </div>
+                                </div>
+
+                                <form action="{{ route('admin.transactions.update', $trx) }}" method="POST" class="space-y-2 pt-1">
+                                    @csrf
+                                    @method('PATCH')
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <select name="status" aria-label="Status pesanan {{ $trx->order_code }}"
+                                                class="w-full rounded-lg border-zinc-300 text-xs font-semibold text-zinc-900 py-2 focus:border-zinc-950 focus:ring-0">
+                                            @foreach(\App\Models\Transaction::STATUSES as $statusKey => $statusLabel)
+                                                <option value="{{ $statusKey }}" @selected($trx->status === $statusKey)>
+                                                    {{ $statusLabel }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <input type="text" name="estimated_arrival" value="{{ $trx->estimated_arrival }}"
+                                               placeholder="Estimasi tiba"
+                                               aria-label="Estimasi tiba {{ $trx->order_code }}"
+                                               class="w-full rounded-lg border-zinc-300 text-xs py-2 px-2.5 focus:border-zinc-950 focus:ring-0">
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <button type="submit"
+                                                class="flex-1 py-2 px-3 rounded-lg bg-zinc-950 text-white text-xs font-bold hover:bg-zinc-800 transition">
+                                            Simpan Status
+                                        </button>
+                                        <button type="submit" form="delete-trx-mobile-{{ $trx->id }}"
+                                                class="py-2 px-3 rounded-lg border border-zinc-300 text-xs font-bold text-red-600 hover:bg-red-50 transition">
+                                            Batal
+                                        </button>
+                                    </div>
+                                </form>
+                                <form id="delete-trx-mobile-{{ $trx->id }}" action="{{ route('admin.transactions.destroy', $trx) }}" method="POST"
+                                      onsubmit="return confirm('Batalkan transaksi ini? Stok produk akan dikembalikan otomatis.')" class="hidden">
+                                    @csrf
+                                    @method('DELETE')
+                                </form>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <!-- Tampilan Desktop: Tabel -->
+                    <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-zinc-50 text-[11px] font-bold uppercase tracking-wider text-zinc-500 border-b border-zinc-200">
                                 <tr>
-                                    <th class="px-5 py-3">Kode / Waktu</th>
+                                    <th class="px-5 py-3 whitespace-nowrap">Kode / Waktu</th>
                                     <th class="px-5 py-3">Pelanggan</th>
                                     <th class="px-5 py-3">Produk</th>
-                                    <th class="px-5 py-3 text-center">Qty</th>
-                                    <th class="px-5 py-3 text-right">Total &amp; Profit</th>
-                                    <th class="px-5 py-3">Status &amp; Estimasi Tiba</th>
-                                    <th class="px-5 py-3 text-right">Aksi</th>
+                                    <th class="px-5 py-3 text-center whitespace-nowrap">Qty</th>
+                                    <th class="px-5 py-3 text-right whitespace-nowrap">Total &amp; Profit</th>
+                                    <th class="px-5 py-3 whitespace-nowrap">Status &amp; Estimasi Tiba</th>
+                                    <th class="px-5 py-3 text-right whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-zinc-100">
@@ -122,7 +199,7 @@
                                         <td class="px-5 py-3.5 text-zinc-700 max-w-[170px]">
                                             <span class="block truncate font-medium">{{ $trx->product->name ?? '-' }}</span>
                                         </td>
-                                        <td class="px-5 py-3.5 text-center font-bold tabular-nums">{{ $trx->quantity }}</td>
+                                        <td class="px-5 py-3.5 text-center font-bold tabular-nums whitespace-nowrap">{{ $trx->quantity }}</td>
                                         <td class="px-5 py-3.5 text-right tabular-nums whitespace-nowrap">
                                             <span class="block font-semibold text-zinc-950">Rp {{ number_format($trx->total_price, 0, ',', '.') }}</span>
                                             <span class="block text-xs font-bold text-emerald-700 mt-0.5">+Rp {{ number_format($trx->total_profit, 0, ',', '.') }}</span>
